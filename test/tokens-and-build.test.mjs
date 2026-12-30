@@ -105,6 +105,10 @@ test('canonical swift sources and dist/swift contain zero app-specific symbols a
     componentsSrc.includes('BroSectionHeader(title, horizontalInset: headerInset)'),
     'BroCardContainer must pass headerInset to BroSectionHeader instead of double-insetting',
   );
+  assert.ok(
+    !componentsSrc.includes('minHeight: 38'),
+    'BroFilterChipLabel must match native BroFilterChip .regular capsule height instead of forcing minHeight: 38',
+  );
 
   for (const dir of ['swift', 'dist/swift']) {
     for (const file of fs.readdirSync(path.join(REPO_ROOT, dir))) {
