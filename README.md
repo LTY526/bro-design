@@ -55,7 +55,7 @@ node scripts/audit-drift.mjs /path/to/consumer --config bro-design-audit.json
 <!-- consumers:start -->
 | Consumer | Preset | Tag | Commit | Synced |
 |---|---|---|---|---|
-| `bro-finance` | `evergreen` | `v0.1.1` | `ce6eb39` | 2026-12-30 |
-| `bro-scanner` | `indigo` | `v0.1.1` | `ce6eb39` | 2026-12-30 |
-| `bro-watch-ios` | `ocean` | `v0.1.1` | `ce6eb39` | 2026-12-30 |
+| `bro-finance` | `evergreen` | `v0.1.2` | `954ae95` | 2026-12-30 |
+| `bro-scanner` | `indigo` | `v0.1.2` | `954ae95` | 2026-12-30 |
+| `bro-watch-ios` | `ocean` | `v0.1.2` | `954ae95` | 2026-12-30 |
 <!-- consumers:end -->
