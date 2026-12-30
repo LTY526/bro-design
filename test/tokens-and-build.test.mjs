@@ -96,6 +96,16 @@ test('canonical swift sources and dist/swift contain zero app-specific symbols a
   assert.ok(!appearanceSrc.includes('cornerRadius: 18'), 'BroAppearance.swift must use BroRadius.presetTile');
   assert.ok(appearanceSrc.includes('BroRadius.presetTile'));
 
+  const componentsSrc = fs.readFileSync(path.join(REPO_ROOT, 'swift/BroComponents.swift'), 'utf8');
+  assert.ok(
+    componentsSrc.includes('headerInset: CGFloat = 0'),
+    'BroCardContainer must default headerInset to 0 so card headers align flush with card content',
+  );
+  assert.ok(
+    componentsSrc.includes('BroSectionHeader(title, horizontalInset: headerInset)'),
+    'BroCardContainer must pass headerInset to BroSectionHeader instead of double-insetting',
+  );
+
   for (const dir of ['swift', 'dist/swift']) {
     for (const file of fs.readdirSync(path.join(REPO_ROOT, dir))) {
       if (!file.endsWith('.swift')) continue;
