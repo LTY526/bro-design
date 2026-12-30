@@ -1,0 +1,398 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/LTY526/bro-design/tokens.schema.json",
+  "title": "Bro Design Tokens",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "version",
+    "color",
+    "presets",
+    "spacing",
+    "radius",
+    "radiusRoles",
+    "typography",
+    "layout",
+    "border",
+    "opacity",
+    "motion"
+  ],
+  "properties": {
+    "$schema": {
+      "type": "string"
+    },
+    "version": {
+      "type": "string",
+      "pattern": "^[0-9]+\\.[0-9]+\\.[0-9]+$"
+    },
+    "color": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["core", "semantic"],
+      "properties": {
+        "core": {
+          "type": "object",
+          "minProperties": 1,
+          "additionalProperties": {
+            "type": "object",
+            "minProperties": 1,
+            "additionalProperties": {
+              "$ref": "#/$defs/hexColor"
+            }
+          }
+        },
+        "semantic": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "statusPositive",
+            "statusWarning",
+            "statusNegative",
+            "statusNeutral",
+            "onNegative",
+            "heroNegative",
+            "chartReserved",
+            "chartSeries",
+            "surface"
+          ],
+          "properties": {
+            "statusPositive": { "$ref": "#/$defs/adaptiveColorRef" },
+            "statusWarning": { "$ref": "#/$defs/adaptiveColorRef" },
+            "statusNegative": { "$ref": "#/$defs/adaptiveColorRef" },
+            "statusNeutral": { "$ref": "#/$defs/adaptiveColorRef" },
+            "onNegative": { "$ref": "#/$defs/adaptiveColorRef" },
+            "heroNegative": { "$ref": "#/$defs/adaptiveColorRef" },
+            "chartReserved": { "$ref": "#/$defs/adaptiveColorRef" },
+            "chartSeries": {
+              "type": "array",
+              "minItems": 1,
+              "items": {
+                "oneOf": [
+                  {
+                    "type": "object",
+                    "additionalProperties": false,
+                    "required": ["presetAccent"],
+                    "properties": {
+                      "presetAccent": { "const": true }
+                    }
+                  },
+                  { "$ref": "#/$defs/adaptiveColorRef" }
+                ]
+              }
+            },
+            "surface": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "borderOpacity",
+                "borderStrongOpacity",
+                "surfaceSubtleOpacity",
+                "statusPillLightOpacity",
+                "statusPillDarkOpacity",
+                "glassTintOpacity"
+              ],
+              "properties": {
+                "borderOpacity": { "$ref": "#/$defs/opacityRef" },
+                "borderStrongOpacity": { "$ref": "#/$defs/opacityRef" },
+                "surfaceSubtleOpacity": { "$ref": "#/$defs/opacityRef" },
+                "statusPillLightOpacity": { "$ref": "#/$defs/opacityRef" },
+                "statusPillDarkOpacity": { "$ref": "#/$defs/opacityRef" },
+                "glassTintOpacity": { "$ref": "#/$defs/opacityRef" }
+              }
+            }
+          }
+        }
+      }
+    },
+    "presets": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["evergreen", "ocean", "indigo", "ember", "rose", "graphite"],
+      "properties": {
+        "evergreen": { "$ref": "#/$defs/preset" },
+        "ocean": { "$ref": "#/$defs/preset" },
+        "indigo": { "$ref": "#/$defs/preset" },
+        "ember": { "$ref": "#/$defs/preset" },
+        "rose": { "$ref": "#/$defs/preset" },
+        "graphite": { "$ref": "#/$defs/preset" }
+      }
+    },
+    "spacing": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["xs", "sm", "md", "lg", "xl", "xxl"],
+      "properties": {
+        "xs": { "type": "number", "minimum": 0 },
+        "sm": { "type": "number", "minimum": 0 },
+        "md": { "type": "number", "minimum": 0 },
+        "lg": { "type": "number", "minimum": 0 },
+        "xl": { "type": "number", "minimum": 0 },
+        "xxl": { "type": "number", "minimum": 0 }
+      }
+    },
+    "radius": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "none",
+        "chartBar",
+        "chartSector",
+        "compact",
+        "sm",
+        "subTile",
+        "innerMin",
+        "inner",
+        "tile",
+        "control",
+        "summaryTile",
+        "presetTile",
+        "card"
+      ],
+      "properties": {
+        "none": { "type": "number", "minimum": 0 },
+        "chartBar": { "type": "number", "minimum": 0 },
+        "chartSector": { "type": "number", "minimum": 0 },
+        "compact": { "type": "number", "minimum": 0 },
+        "sm": { "type": "number", "minimum": 0 },
+        "subTile": { "type": "number", "minimum": 0 },
+        "innerMin": { "type": "number", "minimum": 0 },
+        "inner": { "type": "number", "minimum": 0 },
+        "tile": { "type": "number", "minimum": 0 },
+        "control": { "type": "number", "minimum": 0 },
+        "summaryTile": { "type": "number", "minimum": 0 },
+        "presetTile": { "type": "number", "minimum": 0 },
+        "card": { "type": "number", "minimum": 0 }
+      }
+    },
+    "radiusRoles": {
+      "type": "object",
+      "minProperties": 1,
+      "additionalProperties": {
+        "$ref": "#/$defs/radiusRef"
+      }
+    },
+    "typography": {
+      "type": "object",
+      "minProperties": 1,
+      "additionalProperties": {
+        "$ref": "#/$defs/typographyRole"
+      }
+    },
+    "layout": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "minimumHitSize",
+        "screenHorizontalPadding",
+        "outerCardPadding",
+        "headerHorizontalInset",
+        "summaryTileRadius",
+        "insetRowHorizontalPadding",
+        "insetRowSpacing",
+        "sectionSpacing",
+        "tabBarScrollClearance",
+        "fabSize",
+        "trayHeaderHeight",
+        "trayControlSize",
+        "trayStepperWidth",
+        "calendarArrowSize",
+        "calendarDayCellSize",
+        "listDensity"
+      ],
+      "properties": {
+        "minimumHitSize": { "type": "number", "minimum": 44 },
+        "screenHorizontalPadding": { "type": "number", "minimum": 0 },
+        "outerCardPadding": { "type": "number", "minimum": 0 },
+        "headerHorizontalInset": { "type": "number", "minimum": 0 },
+        "summaryTileRadius": { "$ref": "#/$defs/radiusRef" },
+        "insetRowHorizontalPadding": { "type": "number", "minimum": 0 },
+        "insetRowSpacing": { "type": "number", "minimum": 0 },
+        "sectionSpacing": { "type": "number", "minimum": 0 },
+        "tabBarScrollClearance": { "type": "number", "minimum": 0 },
+        "fabSize": { "type": "number", "minimum": 44 },
+        "trayHeaderHeight": { "type": "number", "minimum": 44 },
+        "trayControlSize": { "type": "number", "minimum": 44 },
+        "trayStepperWidth": { "type": "number", "minimum": 44 },
+        "calendarArrowSize": { "type": "number", "minimum": 36 },
+        "calendarDayCellSize": { "type": "number", "minimum": 36 },
+        "listDensity": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["roomy", "compact"],
+          "properties": {
+            "roomy": { "$ref": "#/$defs/listDensitySpec" },
+            "compact": { "$ref": "#/$defs/listDensitySpec" }
+          }
+        }
+      }
+    },
+    "border": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["standard", "highlighted", "emphasized"],
+      "properties": {
+        "standard": { "type": "number", "minimum": 0 },
+        "highlighted": { "type": "number", "minimum": 0 },
+        "emphasized": { "type": "number", "minimum": 0 }
+      }
+    },
+    "opacity": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "cardBorder",
+        "surfaceSubtle",
+        "border",
+        "statusPillLight",
+        "statusPillDark",
+        "borderStrong",
+        "disabled",
+        "pressed",
+        "glassTint"
+      ],
+      "properties": {
+        "cardBorder": { "$ref": "#/$defs/unitInterval" },
+        "surfaceSubtle": { "$ref": "#/$defs/unitInterval" },
+        "border": { "$ref": "#/$defs/unitInterval" },
+        "statusPillLight": { "$ref": "#/$defs/unitInterval" },
+        "statusPillDark": { "$ref": "#/$defs/unitInterval" },
+        "borderStrong": { "$ref": "#/$defs/unitInterval" },
+        "disabled": { "$ref": "#/$defs/unitInterval" },
+        "pressed": { "$ref": "#/$defs/unitInterval" },
+        "glassTint": { "$ref": "#/$defs/unitInterval" }
+      }
+    },
+    "motion": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["quick", "standard", "gentle", "springResponse", "springDamping"],
+      "properties": {
+        "quick": { "type": "number", "exclusiveMinimum": 0 },
+        "standard": { "type": "number", "exclusiveMinimum": 0 },
+        "gentle": { "type": "number", "exclusiveMinimum": 0 },
+        "springResponse": { "type": "number", "exclusiveMinimum": 0 },
+        "springDamping": { "$ref": "#/$defs/unitInterval" }
+      }
+    }
+  },
+  "$defs": {
+    "hexColor": {
+      "type": "string",
+      "pattern": "^#[0-9A-F]{6}$"
+    },
+    "coreColorRef": {
+      "type": "string",
+      "pattern": "^color\\.core\\.[a-zA-Z0-9_]+\\.[a-zA-Z0-9_]+$"
+    },
+    "radiusRef": {
+      "type": "string",
+      "pattern": "^radius\\.[a-zA-Z0-9_]+$"
+    },
+    "opacityRef": {
+      "type": "string",
+      "pattern": "^opacity\\.[a-zA-Z0-9_]+$"
+    },
+    "unitInterval": {
+      "type": "number",
+      "minimum": 0,
+      "maximum": 1
+    },
+    "adaptiveColorRef": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["light", "dark"],
+      "properties": {
+        "light": { "$ref": "#/$defs/coreColorRef" },
+        "dark": { "$ref": "#/$defs/coreColorRef" }
+      }
+    },
+    "presetMode": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["accent", "onAccent", "heroSurface", "heroHighlight", "paper", "card"],
+      "properties": {
+        "accent": { "$ref": "#/$defs/coreColorRef" },
+        "onAccent": { "$ref": "#/$defs/coreColorRef" },
+        "heroSurface": { "$ref": "#/$defs/coreColorRef" },
+        "heroHighlight": { "$ref": "#/$defs/coreColorRef" },
+        "paper": { "$ref": "#/$defs/coreColorRef" },
+        "card": { "$ref": "#/$defs/coreColorRef" }
+      }
+    },
+    "preset": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["displayName", "subtitle", "light", "dark"],
+      "properties": {
+        "displayName": { "type": "string", "minLength": 1 },
+        "subtitle": { "type": "string", "minLength": 1 },
+        "light": { "$ref": "#/$defs/presetMode" },
+        "dark": { "$ref": "#/$defs/presetMode" }
+      }
+    },
+    "typographyRole": {
+      "oneOf": [
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["textStyle", "weight"],
+          "properties": {
+            "textStyle": {
+              "enum": [
+                "largeTitle",
+                "title",
+                "title2",
+                "title3",
+                "headline",
+                "subheadline",
+                "body",
+                "callout",
+                "footnote",
+                "caption",
+                "caption2"
+              ]
+            },
+            "weight": {
+              "enum": ["ultraLight", "thin", "light", "regular", "medium", "semibold", "bold", "heavy", "black"]
+            },
+            "design": {
+              "enum": ["default", "rounded", "monospaced", "serif"]
+            },
+            "monospacedDigit": {
+              "type": "boolean"
+            }
+          }
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["size", "weight"],
+          "properties": {
+            "size": { "type": "number", "exclusiveMinimum": 0 },
+            "weight": {
+              "enum": ["ultraLight", "thin", "light", "regular", "medium", "semibold", "bold", "heavy", "black"]
+            },
+            "design": {
+              "enum": ["default", "rounded", "monospaced", "serif"]
+            },
+            "monospacedDigit": {
+              "type": "boolean"
+            }
+          }
+        }
+      ]
+    },
+    "listDensitySpec": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["displayName", "iconSize", "iconToTextGap", "verticalPadding", "horizontalPadding"],
+      "properties": {
+        "displayName": { "type": "string", "minLength": 1 },
+        "iconSize": { "type": "number", "exclusiveMinimum": 0 },
+        "iconToTextGap": { "type": "number", "minimum": 0 },
+        "verticalPadding": { "type": "number", "minimum": 0 },
+        "horizontalPadding": { "type": "number", "minimum": 0 }
+      }
+    }
+  }
+}
