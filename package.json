@@ -1,0 +1,21 @@
+{
+  "name": "bro-design",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Shared iOS 26 / Swift 6 design tokens, SwiftUI primitives, WCAG 2.1 AA contrast gate, drift audit scanner, and tagged copy-sync CLI for Bro Apps.",
+  "type": "module",
+  "engines": {
+    "node": ">=22.0.0"
+  },
+  "scripts": {
+    "build": "node scripts/build.mjs",
+    "check": "node scripts/build.mjs --check",
+    "contrast": "node scripts/check-contrast.mjs",
+    "audit": "node scripts/audit-drift.mjs",
+    "sync": "node scripts/sync.mjs",
+    "typecheck:swift": "bash scripts/typecheck-swift.sh",
+    "test": "node --test test/*.test.mjs"
+  },
+  "dependencies": {},
+  "devDependencies": {}
+}

@@ -1,0 +1,58 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+    tags: ["v*"]
+  pull_request:
+
+jobs:
+  node-checks:
+    name: Node 22 tests, contrast & build check
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Setup Node 22
+        uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+
+      - name: Verify zero third-party npm dependencies
+        run: |
+          node -e "
+            const pkg = JSON.parse(require('node:fs').readFileSync('package.json', 'utf8'));
+            const deps = Object.keys(pkg.dependencies ?? {});
+            const devDeps = Object.keys(pkg.devDependencies ?? {});
+            if (deps.length || devDeps.length) {
+              console.error('Unexpected npm dependencies:', { deps, devDeps });
+              process.exit(1);
+            }
+          "
+
+      - name: Run unit & integration tests
+        run: npm test
+
+      - name: Run WCAG 2.1 AA contrast gate
+        run: npm run contrast
+
+      - name: Verify deterministic dist/ output
+        run: npm run check
+
+  swift-typecheck:
+    name: Swift 6 strict concurrency typecheck (iOS 26 SDK)
+    runs-on: macos-26
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Print Xcode & Swift versions
+        run: |
+          xcodebuild -version
+          swift --version
+
+      - name: Typecheck dist/swift/*.swift
+        run: bash scripts/typecheck-swift.sh
