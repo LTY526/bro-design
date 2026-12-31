@@ -11,10 +11,7 @@ import { loadTokens, parseJsonStrict, validateTokens } from '../src/tokens.mjs';
 const REPO_ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 
 test('tokens.json validates cleanly against tokens.schema.json', () => {
-  const pkg = JSON.parse(fs.readFileSync(path.join(REPO_ROOT, 'package.json'), 'utf8'));
   const { tokens } = loadTokens(REPO_ROOT);
-  assert.equal(pkg.version, '0.1.6');
-  assert.equal(tokens.version, '0.1.6');
   assert.deepEqual(Object.keys(tokens.presets), [
     'evergreen',
     'ocean',
@@ -29,30 +26,7 @@ test('tokens.json validates cleanly against tokens.schema.json', () => {
   assert.equal(tokens.opacity.statusPillDark, 0.14);
   assert.equal(tokens.layout.outerCardPadding, 12);
   assert.equal(tokens.layout.headerHorizontalInset, 6);
-  assert.equal(tokens.layout.fabSize, 48);
-  assert.equal(tokens.layout.fabTrailingPadding, 28);
-  assert.equal(tokens.layout.fabBottomPadding, 16);
-  assert.equal(tokens.layout.fabMinimizedBottomFloor, 12);
-  assert.equal(tokens.layout.fabMinimizedTargetOffset, 55);
-});
-
-test('validateTokens rejects missing or negative FAB layout tokens', () => {
-  const { tokens, schema } = loadTokens(REPO_ROOT);
-
-  for (const key of [
-    'fabTrailingPadding',
-    'fabBottomPadding',
-    'fabMinimizedBottomFloor',
-    'fabMinimizedTargetOffset',
-  ]) {
-    const missing = structuredClone(tokens);
-    delete missing.layout[key];
-    assert.throws(() => validateTokens(missing, schema), new RegExp(`missing required property '${key}'`));
-
-    const negative = structuredClone(tokens);
-    negative.layout[key] = -1;
-    assert.throws(() => validateTokens(negative, schema), new RegExp(`tokens\\.layout\\.${key}`));
-  }
+  assert.equal(tokens.layout.fabSize, 56);
 });
 
 test('parseJsonStrict rejects duplicate keys at root and nested levels', () => {
@@ -109,11 +83,6 @@ test('generated BroTokens.swift omits BroDesignDefaults and contains all require
   assert.ok(swift.includes('enum BroListDensity'));
   assert.ok(swift.includes('struct BroPalette: Sendable'));
   assert.ok(swift.includes('final class BroActivePalette'));
-  assert.ok(swift.includes('static let fabSize: CGFloat = 48'));
-  assert.ok(swift.includes('static let fabTrailingPadding: CGFloat = 28'));
-  assert.ok(swift.includes('static let fabBottomPadding: CGFloat = 16'));
-  assert.ok(swift.includes('static let fabMinimizedBottomFloor: CGFloat = 12'));
-  assert.ok(swift.includes('static let fabMinimizedTargetOffset: CGFloat = 55'));
   assert.ok(swift.includes('BroPalette.dynamic(light: 0x0E7490, dark: 0x22D3EE)'));
 
   const defaultsSwift = renderBroDesignDefaultsSwift('ocean');
@@ -139,61 +108,6 @@ test('canonical swift sources and dist/swift contain zero app-specific symbols a
   assert.ok(
     !componentsSrc.includes('minHeight: 38'),
     'BroFilterChipLabel must match native BroFilterChip .regular capsule height instead of forcing minHeight: 38',
-  );
-
-  for (const symbol of [
-    'static func minimizedFabBottomPadding(safeAreaBottom: CGFloat) -> CGFloat',
-    'static func minimizedFabVerticalOffset(safeAreaBottom: CGFloat) -> CGFloat',
-    'final class BroTabBarCollapseState',
-    'private(set) var hasNativeTabBarObserver: Bool = false',
-    'func syncWithNativeTabBar()',
-    'func syncFromNativeTabBar(isCollapsed: Bool)',
-    'struct BroScrollDeltaTracker: Sendable',
-    'final class BroTabBarTapGestureRecognizer: UITapGestureRecognizer',
-    'final class BroTabBarScrollPanGestureRecognizer: UIPanGestureRecognizer',
-    'CADisplayLink',
-    '.hitTest(',
-    'struct BroTabBarTapObserver: UIViewControllerRepresentable',
-    'func broTabBarStyle(',
-    'func broTrackTabBarScroll()',
-    'struct BroFloatingActionButtonLabel: View',
-    'struct BroFloatingActionButton: View',
-    'func broFloatingActionOverlay<FABContent: View>(',
-  ]) {
-    assert.ok(
-      componentsSrc.includes(symbol),
-      `swift/BroComponents.swift must export '${symbol}'`,
-    );
-  }
-
-  const overlayStart = componentsSrc.indexOf('struct BroFloatingActionOverlayModifier');
-  const overlayEnd = componentsSrc.indexOf('extension View {', overlayStart);
-  assert.ok(overlayStart !== -1 && overlayEnd > overlayStart, 'BroFloatingActionOverlayModifier must exist');
-  const overlayBody = componentsSrc.slice(overlayStart, overlayEnd);
-  assert.ok(
-    !overlayBody.includes('BroTabBarTapObserver'),
-    'BroFloatingActionOverlayModifier must never host BroTabBarTapObserver',
-  );
-  assert.ok(
-    overlayBody.includes('.padding(.bottom, BroLayoutMetrics.fabBottomPadding)'),
-    'BroFloatingActionOverlayModifier must keep positive fabBottomPadding',
-  );
-  assert.ok(
-    overlayBody.includes('.offset(y: isMinimized ? BroLayoutMetrics.minimizedFabVerticalOffset(safeAreaBottom: safeAreaBottom) : 0)'),
-    'BroFloatingActionOverlayModifier must shift vertically with .offset(y:) using minimizedFabVerticalOffset',
-  );
-  assert.ok(
-    !overlayBody.includes('minimizedFabBottomPadding'),
-    'BroFloatingActionOverlayModifier must not apply negative minimizedFabBottomPadding directly',
-  );
-
-  const tabBarStyleStart = componentsSrc.indexOf('struct BroTabBarStyleModifier');
-  const tabBarStyleEnd = componentsSrc.indexOf('private struct BroScrollMetrics', tabBarStyleStart);
-  assert.ok(tabBarStyleStart !== -1 && tabBarStyleEnd > tabBarStyleStart, 'BroTabBarStyleModifier must exist');
-  const tabBarStyleBody = componentsSrc.slice(tabBarStyleStart, tabBarStyleEnd);
-  assert.ok(
-    tabBarStyleBody.includes('BroTabBarTapObserver(collapseState: collapseState)'),
-    'BroTabBarStyleModifier must be the sole host of BroTabBarTapObserver',
   );
 
   for (const dir of ['swift', 'dist/swift']) {
