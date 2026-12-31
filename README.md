@@ -6,7 +6,7 @@ Zero third-party Swift or npm runtime dependencies (pure Node 22 built-ins).
 
 ## Repository Layout
 
-- `tokens.json` & `tokens.schema.json` — Two-tier color tokens (`color.core` → `color.semantic` & 6 WCAG 2.1 AA `presets`), spacing, radii + roles, typography, layout metrics (`BroLayoutMetrics` `12/6/10`, `BroListDensity` `.roomy` & `.compact`, `48pt` FAB, `44pt` HIG tray controls), borders, opacities (`0.10`/`0.14` tinted pills, `0.92` Liquid Glass tint), and motion.
+- `tokens.json` & `tokens.schema.json` — Two-tier color tokens (`color.core` → `color.semantic` & 6 WCAG 2.1 AA `presets`), spacing, radii + roles, typography, layout metrics (`BroLayoutMetrics` `12/6/10`, `BroListDensity` `.roomy` & `.compact`, `56pt` FAB, `44pt` HIG tray controls), borders, opacities (`0.10`/`0.14` tinted pills, `0.92` Liquid Glass tint), and motion.
 - `swift/` — Canonical app-agnostic SwiftUI primitives (`BroTheme.swift`, `BroButtonStyle.swift`, `BroComponents.swift`, `BroAppearance.swift`).
 - `dist/` — Deterministically generated Swift tokens (`dist/swift/BroTokens.swift`), bannered Swift primitives + `THIRD_PARTY_NOTICES.md`, and per-preset `AccentColor.colorset/Contents.json` (`dist/colorsets/<preset>/`).
 - `scripts/` — Zero-dependency Node 22 tooling:

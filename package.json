@@ -1,6 +1,6 @@
 {
   "name": "bro-design",
-  "version": "0.1.6",
+  "version": "0.1.7",
   "private": true,
   "description": "Shared iOS 26 / Swift 6 design tokens, SwiftUI primitives, WCAG 2.1 AA contrast gate, drift audit scanner, and tagged copy-sync CLI for Bro Apps.",
   "type": "module",
