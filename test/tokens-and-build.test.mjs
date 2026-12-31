@@ -13,8 +13,8 @@ const REPO_ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..
 test('tokens.json validates cleanly against tokens.schema.json', () => {
   const pkg = JSON.parse(fs.readFileSync(path.join(REPO_ROOT, 'package.json'), 'utf8'));
   const { tokens } = loadTokens(REPO_ROOT);
-  assert.equal(pkg.version, '0.1.5');
-  assert.equal(tokens.version, '0.1.5');
+  assert.equal(pkg.version, '0.1.6');
+  assert.equal(tokens.version, '0.1.6');
   assert.deepEqual(Object.keys(tokens.presets), [
     'evergreen',
     'ocean',
@@ -145,7 +145,14 @@ test('canonical swift sources and dist/swift contain zero app-specific symbols a
     'static func minimizedFabBottomPadding(safeAreaBottom: CGFloat) -> CGFloat',
     'static func minimizedFabVerticalOffset(safeAreaBottom: CGFloat) -> CGFloat',
     'final class BroTabBarCollapseState',
+    'private(set) var hasNativeTabBarObserver: Bool = false',
+    'func syncWithNativeTabBar()',
+    'func syncFromNativeTabBar(isCollapsed: Bool)',
     'struct BroScrollDeltaTracker: Sendable',
+    'final class BroTabBarTapGestureRecognizer: UITapGestureRecognizer',
+    'final class BroTabBarScrollPanGestureRecognizer: UIPanGestureRecognizer',
+    'CADisplayLink',
+    '.hitTest(',
     'struct BroTabBarTapObserver: UIViewControllerRepresentable',
     'func broTabBarStyle(',
     'func broTrackTabBarScroll()',
