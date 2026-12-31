@@ -187,6 +187,10 @@ enum BroLayoutMetrics {
     static let sectionSpacing: CGFloat = ${formatSwiftNumber(tokens.layout.sectionSpacing)}
     static let tabBarScrollClearance: CGFloat = ${formatSwiftNumber(tokens.layout.tabBarScrollClearance)}
     static let fabSize: CGFloat = ${formatSwiftNumber(tokens.layout.fabSize)}
+    static let fabTrailingPadding: CGFloat = ${formatSwiftNumber(tokens.layout.fabTrailingPadding)}
+    static let fabBottomPadding: CGFloat = ${formatSwiftNumber(tokens.layout.fabBottomPadding)}
+    static let fabMinimizedBottomFloor: CGFloat = ${formatSwiftNumber(tokens.layout.fabMinimizedBottomFloor)}
+    static let fabMinimizedTargetOffset: CGFloat = ${formatSwiftNumber(tokens.layout.fabMinimizedTargetOffset)}
     static let trayHeaderHeight: CGFloat = ${formatSwiftNumber(tokens.layout.trayHeaderHeight)}
     static let trayControlSize: CGFloat = ${formatSwiftNumber(tokens.layout.trayControlSize)}
     static let trayStepperWidth: CGFloat = ${formatSwiftNumber(tokens.layout.trayStepperWidth)}
