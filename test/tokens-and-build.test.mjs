@@ -13,8 +13,8 @@ const REPO_ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..
 test('tokens.json validates cleanly against tokens.schema.json', () => {
   const pkg = JSON.parse(fs.readFileSync(path.join(REPO_ROOT, 'package.json'), 'utf8'));
   const { tokens } = loadTokens(REPO_ROOT);
-  assert.equal(pkg.version, '0.1.3');
-  assert.equal(tokens.version, '0.1.3');
+  assert.equal(pkg.version, '0.1.4');
+  assert.equal(tokens.version, '0.1.4');
   assert.deepEqual(Object.keys(tokens.presets), [
     'evergreen',
     'ocean',
@@ -29,11 +29,11 @@ test('tokens.json validates cleanly against tokens.schema.json', () => {
   assert.equal(tokens.opacity.statusPillDark, 0.14);
   assert.equal(tokens.layout.outerCardPadding, 12);
   assert.equal(tokens.layout.headerHorizontalInset, 6);
-  assert.equal(tokens.layout.fabSize, 56);
-  assert.equal(tokens.layout.fabTrailingPadding, 20);
+  assert.equal(tokens.layout.fabSize, 48);
+  assert.equal(tokens.layout.fabTrailingPadding, 28);
   assert.equal(tokens.layout.fabBottomPadding, 16);
   assert.equal(tokens.layout.fabMinimizedBottomFloor, 12);
-  assert.equal(tokens.layout.fabMinimizedTargetOffset, 59);
+  assert.equal(tokens.layout.fabMinimizedTargetOffset, 55);
 });
 
 test('validateTokens rejects missing or negative FAB layout tokens', () => {
@@ -109,11 +109,11 @@ test('generated BroTokens.swift omits BroDesignDefaults and contains all require
   assert.ok(swift.includes('enum BroListDensity'));
   assert.ok(swift.includes('struct BroPalette: Sendable'));
   assert.ok(swift.includes('final class BroActivePalette'));
-  assert.ok(swift.includes('static let fabSize: CGFloat = 56'));
-  assert.ok(swift.includes('static let fabTrailingPadding: CGFloat = 20'));
+  assert.ok(swift.includes('static let fabSize: CGFloat = 48'));
+  assert.ok(swift.includes('static let fabTrailingPadding: CGFloat = 28'));
   assert.ok(swift.includes('static let fabBottomPadding: CGFloat = 16'));
   assert.ok(swift.includes('static let fabMinimizedBottomFloor: CGFloat = 12'));
-  assert.ok(swift.includes('static let fabMinimizedTargetOffset: CGFloat = 59'));
+  assert.ok(swift.includes('static let fabMinimizedTargetOffset: CGFloat = 55'));
   assert.ok(swift.includes('BroPalette.dynamic(light: 0x0E7490, dark: 0x22D3EE)'));
 
   const defaultsSwift = renderBroDesignDefaultsSwift('ocean');

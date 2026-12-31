@@ -1223,7 +1223,7 @@ struct BroTrackTabBarScrollModifier: ViewModifier {
     }
 }
 
-/// Canonical `56x56pt` circular Liquid Glass floating action button chrome (`BroLayoutMetrics.fabSize`).
+/// Canonical `48x48pt` circular Liquid Glass floating action button chrome (`BroLayoutMetrics.fabSize`).
 /// Reuse directly as a `Menu` label or inside `BroFloatingActionButton`.
 struct BroFloatingActionButtonLabel: View {
     let systemImage: String
