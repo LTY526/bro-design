@@ -13,8 +13,8 @@ const REPO_ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..
 test('tokens.json validates cleanly against tokens.schema.json', () => {
   const pkg = JSON.parse(fs.readFileSync(path.join(REPO_ROOT, 'package.json'), 'utf8'));
   const { tokens } = loadTokens(REPO_ROOT);
-  assert.equal(pkg.version, '0.1.4');
-  assert.equal(tokens.version, '0.1.4');
+  assert.equal(pkg.version, '0.1.5');
+  assert.equal(tokens.version, '0.1.5');
   assert.deepEqual(Object.keys(tokens.presets), [
     'evergreen',
     'ocean',
@@ -143,6 +143,7 @@ test('canonical swift sources and dist/swift contain zero app-specific symbols a
 
   for (const symbol of [
     'static func minimizedFabBottomPadding(safeAreaBottom: CGFloat) -> CGFloat',
+    'static func minimizedFabVerticalOffset(safeAreaBottom: CGFloat) -> CGFloat',
     'final class BroTabBarCollapseState',
     'struct BroScrollDeltaTracker: Sendable',
     'struct BroTabBarTapObserver: UIViewControllerRepresentable',
@@ -165,6 +166,18 @@ test('canonical swift sources and dist/swift contain zero app-specific symbols a
   assert.ok(
     !overlayBody.includes('BroTabBarTapObserver'),
     'BroFloatingActionOverlayModifier must never host BroTabBarTapObserver',
+  );
+  assert.ok(
+    overlayBody.includes('.padding(.bottom, BroLayoutMetrics.fabBottomPadding)'),
+    'BroFloatingActionOverlayModifier must keep positive fabBottomPadding',
+  );
+  assert.ok(
+    overlayBody.includes('.offset(y: isMinimized ? BroLayoutMetrics.minimizedFabVerticalOffset(safeAreaBottom: safeAreaBottom) : 0)'),
+    'BroFloatingActionOverlayModifier must shift vertically with .offset(y:) using minimizedFabVerticalOffset',
+  );
+  assert.ok(
+    !overlayBody.includes('minimizedFabBottomPadding'),
+    'BroFloatingActionOverlayModifier must not apply negative minimizedFabBottomPadding directly',
   );
 
   const tabBarStyleStart = componentsSrc.indexOf('struct BroTabBarStyleModifier');
